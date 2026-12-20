@@ -2,6 +2,8 @@ import copy
 import math
 import random
 import time
+import network
+import spatialplot
 
 from cell import Cell
 import matplotlib.pyplot as plt
@@ -35,6 +37,7 @@ class Evolver:
 			print("gen {} best {} avg {}".format(gen, round(elite.fitness, 5), round(avg_fitness, 5)))
 			output_array.append(elite.fitness)
 			organisms = self.tournament(elite, organisms)
+		self.analyze(elite)
 		return output_array
 
 	def mutate(self, offspring):
@@ -80,7 +83,7 @@ class Evolver:
 			organism.fitness = self.evaluate(organism, plot)
 
 	def sort_population(self, organisms):
-		organisms.sort(key=lambda x: x.fitness, reverse=False)
+		organisms.sort(key=lambda x: x.fitness, reverse=True)
 
 	def evaluate(self, individual, plot=False):
 		if self.random_state is None:
@@ -90,21 +93,22 @@ class Evolver:
 		individual.init_life()
 		reward = 0
 		side_flag = True
-		if len(individual.genes) < 1:
-			return 10
-		# for i in range(10):
-		# 	conc_array, rate_array = individual.live(step)
-		# 	if side_flag and individual.genes[0].protein_concentration > individual.genes[1].protein_concentration:
-		# 		reward += 1
-		# 		side_flag = not side_flag
-		# 	if not side_flag and individual.genes[0].protein_concentration < individual.genes[1].protein_concentration:
-		# 		reward += 1
-		# 		side_flag = not side_flag
+		if len(individual.genes) < 2:
+			return 0
+		for i in range(10):
+			conc_array, rate_array = individual.live(step)
+			if side_flag and individual.genes[0].protein_concentration > individual.genes[1].protein_concentration:
+				reward += 1
+				side_flag = not side_flag
+			if not side_flag and individual.genes[0].protein_concentration < individual.genes[1].protein_concentration:
+				reward += 1
+				side_flag = not side_flag
 
-		conc_array, rate_array = individual.live(100)
-		deviation = abs(individual.genes[0].protein_concentration - 0.085)
+		# conc_array, rate_array = individual.live(100)
+		# deviation = abs(individual.genes[0].protein_concentration - 0.085)
+		#
+		# fitness = deviation
 
-		fitness = deviation
 		plot = False
 		if plot:
 			random.setstate(self.random_state)
@@ -112,7 +116,7 @@ class Evolver:
 			conc_array, rate_array = individual.live(500)
 			self.plot_individual(conc_array)
 
-		return fitness
+		return reward
 
 	def plot_protein(self, data, pid):
 		output = []
@@ -144,9 +148,56 @@ class Evolver:
 
 		for index, item in enumerate(output):
 			plt.plot(x, item, label="Protein " + str(index + 1))
+
+		# plt.axhline(y=0.085, color='r', linestyle='--', linewidth=1, xmax=112 / len(x))
+		# plt.axvline(x=100, color='r', linestyle='--', linewidth=1, ymax=0.21)
+		#
+		for li in range(1, 10):
+			plt.axvline(x=50*li, color='grey', linestyle='--', linewidth=0.5)
+
 		plt.legend(loc="lower right")
 		plt.xlabel("Time (cycle)")
 		plt.ylabel("Concentration")
 		# print("plotted as ", "Output/plots/" + self.plot_name + ".png")
 		plt.savefig("Output/plots/" + self.plot_name + ".png")
 		plt.clf()
+
+	# def plot_individual(self, data):
+	# 	output = []
+	# 	for i in range(len(data[0])):
+	# 		output.append([])
+	# 	for item in data:
+	# 		for index, element in enumerate(item):
+	# 			output[index].append(element)
+	#
+	# 	x = []
+	# 	i = 1
+	# 	while len(x) < len(data):
+	# 		x.append(i)
+	# 		i = i + 1
+	#
+	# 	for index, item in enumerate(output):
+	# 		plt.plot(x, item, label="Protein " + str(index + 1))
+	# 	plt.legend(loc="lower right")
+	# 	plt.xlabel("Time (cycle)")
+	# 	plt.ylabel("Concentration")
+	# 	# print("plotted as ", "Output/plots/" + self.plot_name + ".png")
+	# 	plt.savefig("Output/plots/" + self.plot_name + ".png")
+	# 	plt.clf()
+
+	def analyze(self, elite):
+		matrix = elite.interaction_matrix
+
+		enh_network = network.create_network(matrix, 'enh')
+		inh_network = network.create_network(matrix, 'inh')
+
+		network.draw_network(enh_network, "Enhancing Interaction Network", "enh")
+		network.draw_network(inh_network, "Inhibiting Interaction Network", "inh")
+
+		inh_locs = []
+		enh_locs = []
+		for gene in elite.genes:
+			inh_locs.append(gene.ipos)
+			enh_locs.append(gene.epos)
+
+		spatialplot.plot_gene_locations(enh_locs, inh_locs)

@@ -57,229 +57,229 @@ def main():
     Pop = Nature(config)
     Pop.create_organisms()
 
-    # # Evolution
-    # all_data = []
-    # for i in range(20):
-    #     Pop = Nature(config)
-    #     Pop.create_organisms()
-    #
-    #     evolver = Evolver(config)
-    #     evolver.plot_name = "exp_" + str(i+1)
-    #     data = evolver.evolve(Pop.organisms)
-    #     all_data.append(data)
+    # Evolution
+    all_data = []
+    for i in range(1):
+        Pop = Nature(config)
+        Pop.create_organisms()
+
+        evolver = Evolver(config)
+        evolver.plot_name = "exp_" + str(i+1)
+        data = evolver.evolve(Pop.organisms)
+        all_data.append(data)
     # plot_evolution(all_data)
-    # with open("temp_data.csv", "w") as data_file:
-    #     data_file.write(str(all_data))
-    # exit()
+    with open("temp_data.csv", "w") as data_file:
+        data_file.write(str(all_data))
+    exit()
 
     # # Dynamic Generation
     # for index, organism in enumerate(Pop.organisms):
     #     organism.init_life()
     #     conc_array, rate_array = organism.live(int(config["cycles"]))
-    #     plot_individual(conc_array)
+    #     # plot_individual(conc_array)
     #     # plot_rate(rate_array, 0)
-    #     # plot_save_individual(conc_array, "plot_" + str(index))
+    #     plot_save_individual(conc_array, "plot_" + str(index))
     #     # plot_save_rate(rate_array, "rate_" + str(index))
     #
     # exit()
 
-    # Initial State Comparison
-    conc_array = []
-
-    protein_id = 0
-    for index, organism in enumerate(Pop.organisms):
-        comparison_data = []
-        start_random_state = random.getstate()
-        move_random_state = None
-        labels = []
-        starting_concentration_conditions = ["(1/len(self.genes))", "0.1", "random.random()"]
-        labels = ["conc = 1/N", "conc = 0", "conc = random", "t1", "t2", "t3", "r4", "r6", "r6", "123"]
-        gene_positions = [[(11, 10), (0, 2)], [(10, 10), (2, 1)], [(10, 11), (1, 3)], [(10, 11), (2, 2)]]
-        labels = []
-        skip = False
-        for i in range(2):
-            random.setstate(start_random_state)
-            # organism.beta = 1 + i * 0.05  # change this
-            # organism.delta = 1 - i * 0.1  # change this
-            # organism.TF_count = 25 - i * 5  # change this
-            # organism.cell_size = 10 + i * 5  # change this
-            labels.append(f"Extra TF = {i}")
-
-            # mock_mutate_init(organism, i, start_random_state)  # change this
-            # organism.starting_concentrations = starting_concentration_conditions[i]
-            # for gene in organism.genes:
-            #     gene.protein_concentration = "2"
-            # random.setstate(start_random_state)
-            organism.init_life()
-
-            ################## This is to add an immutable TF for a specific gene ##################
-            target_protein = 0
-            for my_index in range(i):
-                tf = TF()
-                tf.marker = organism.genes[target_protein].protein
-                # tf.pos = pos
-                tf.pos = (0, 0)
-                tf.gene_id = organism.genes[target_protein].id
-                tf.IMMUTABLE = True
-                organism.genes[target_protein].gene_tf_count += 1
-                organism.transcription_factors.append(tf)
-            ########################################################################################
-
-
-            # organism.transcription_factors
-            # print(organism.ge)
-            # if i != 0:
-            #     print(len(organism.genes[0].enhancer), organism.genes[0].epos)
-            #     organism.genes[0].epos = (6, 6)
-
-            if len(organism.genes) > 8:
-                print("longer than 8.")
-                skip = True
-                break
-            # for g_i, gene in enumerate(organism.genes):
-            #     print(gene.ipos, gene.epos)
-                # organism.genes[g_i].ipos, organism.genes[g_i].epos = gene_positions[g_i][0], gene_positions[g_i][1]
-
-
-            # if i == 1:
-            #     print(organism.genes[0].inhibitor)
-            #     for gene in organism.genes:
-            #         print(gene.protein)
-            #     print(organism.genes[0].epos)
-            #     organism.genes[0].epos = (1, 2)
-
-            #     organism.transcription_factors[0].pos = (3, 5)
-            #     organism.transcription_factors[1].pos = (3, 5)
-            #     organism.transcription_factors[2].pos = (3, 5)
-            #     organism.transcription_factors[3].pos = (3, 5)
-            #     for i in range(len(organism.transcription_factors)):
-            #         organism.transcription_factors[i].pos = (8, 5)
-            # if i <= 2:
-              # change this
-            # elif i == 2:
-            #     continue
-            # if move_random_state is None:
-            #     move_random_state = random.getstate()
-            # else:
-            #     random.setstate(move_random_state)
-            # random.setstate(start_random_state)
-            plot_array = []
-            # if i == 1:
-            #     for tf_i, tf in enumerate(organism.transcription_factors):
-            #         if tf_i < 5:
-            #             # print(organism.transcription_factors[tf_i].gene_id)
-            #             organism.transcription_factors[tf_i].gene_id = 0
-            #             organism.transcription_factors[tf_i].protein = organism.genes[0].protein
-            #             # print(organism.transcription_factors[tf_i].gene_id)
-            #
-            #         elif tf_i < 80:
-            #             organism.transcription_factors[tf_i].gene_id = 1
-            #             organism.transcription_factors[tf_i].protein = organism.genes[1].protein
-            #         elif tf_i < 85:
-            #             organism.transcription_factors[tf_i].gene_id = 2
-            #             organism.transcription_factors[tf_i].protein = organism.genes[2].protein
-            #         else:
-            #             organism.transcription_factors[tf_i].gene_id = 5
-            #             organism.transcription_factors[tf_i].protein = organism.genes[3].protein
-            # g = [0, 0, 0, 0, 0, 0, 0, 0]
-            # for tf in organism.transcription_factors:
-            #     g[tf.gene_id] += 1
-            # print(g)
-            # #################################################
-            # Changing TF counts for each rather than equal starting values
-            # #################################################
-            # distribution = [0.17, 0.03, 0.2, 0.6]
-            # if i == 1:
-            #     for id, gene in enumerate(organism.genes):
-            #         organism.genes[id].protein_concentration = 0
-            # if i == 2:
-            #     for id, gene in enumerate(organism.genes):
-            #         organism.genes[id].protein_concentration = distribution[id]/100
-            #     organism.transcription_factors = []
-            #     index = 0
-            #     counter = 0
-            #     while True:
-            #         # Random Pos
-            #         # pos = (random.randint(0, self.cellsize), random.randint(0, self.cellsize))
-            #         if counter <= distribution[index]:
-            #             tf = TF()
-            #             tf.marker = organism.genes[index].protein
-            #             tf.pos = (0, 0)
-            #             tf.gene_id = organism.genes[index].id
-            #             organism.transcription_factors.append(tf)
-            #             counter += 1
-            #             # print("gene", index, "protein", counter)
-            #         elif counter > distribution[index]:
-            #             index += 1
-            #             counter = 0
-            #         if index == 4:
-            #             break
-            # #################################################
-            # END TF Count Change
-            # #################################################
-
-            conc_array, rate_array = organism.live(int(config["cycles"]))
-            # conc_array, rate_array = organism.live(500)
-            # plot_save_individual(conc_array, "plot_conc_" + str(index))
-            if i == -1:
-                plot_individual(conc_array)
-            save_path = f"Supplementary_materials/States/organism_{index}_{i}.png"
-            plot_save_individual(conc_array, save_path)
-            # plot_array += conc_array
-
-            random_values = [[(0, 4), (1, 5)], [(5, 5), (7, 2)], [(1, 3), (2, 1)], [(10, 9), (3, 5)]]
-            random_values = [[(3, 1), (2, 2)], [(4, 9), (2, 6)], [(2, 7), (1, 6)], [(2, 1), (7, 9)]]
-            # print(organism.genes[0].epos)
-            # organism.genes[0].epos = (0, 0)
-            # for gene_id in range(len(organism.genes)):
-            #     organism.genes[gene_id].protein_concentration = random.random()
-            #     organism.genes[gene_id].epos = random_values[gene_id][0]
-            #     organism.genes[gene_id].ipos = random_values[gene_id][1]
-            #     pass
-            # for tf_i, tf in enumerate(organism.transcription_factors):
-            #     organism.transcription_factors[tf_i].binding_strength = 0
-            #     organism.transcription_factors[tf_i].pos = (0, 0)
-            #     organism.transcription_factors[tf_i].max_enh = -1
-            #     organism.transcription_factors[tf_i].max_inh = -1
-            #     organism.transcription_factors[tf_i].bound_gene = -1
-            #     if tf_i < 5:
-            #         organism.transcription_factors[tf_i].gene_id = 0
-            #         organism.transcription_factors[tf_i].protein = organism.genes[0].protein
-            #     elif tf_i < 60:
-            #         organism.transcription_factors[tf_i].gene_id = 1
-            #         organism.transcription_factors[tf_i].protein = organism.genes[1].protein
-            #     elif tf_i < 95:
-            #         organism.transcription_factors[tf_i].gene_id = 2
-            #         organism.transcription_factors[tf_i].protein = organism.genes[2].protein
-            #     else:
-            #         organism.transcription_factors[tf_i].gene_id = 3
-            #         organism.transcription_factors[tf_i].protein = organism.genes[3].protein
-
-            plot_array += conc_array
-
-            conc_array = transform_to_plot_data(plot_array)
-            # plot_individual(plot_array)
-            # exit()
-            comparison_data.append(conc_array[protein_id])
-            # labels.append("conc = " + starting_concentration_conditions[i])  # change this
-            # labels.append("m = " + str(i))  # change this
-        # exit()
-
-        if skip:
-            continue
-
-
-        filename = f"Supplementary_materials/States/organism_{index}_compare"
-        plot_compare(comparison_data, file_name=filename + str(index), labels=labels, show=False, loc="upper right")  # change this
-        print(f"Organism {index} done")
-        # random.setstate(random_state)
-        # organism.beta = 1
-        # organism.delta = 1
-        # organism.init_life()
-        # conc_array[index + 1], rate_array = organism.live(int(config["cycles"]))
-        # plot_individual(conc_array[index + 1])
-        # correl = get_correlation(conc_array[index], conc_array[index + 1])
-        # print("Correlation between two settings: ", correl)
+    # # Initial State Comparison
+    # conc_array = []
+    #
+    # protein_id = 0
+    # for index, organism in enumerate(Pop.organisms):
+    #     comparison_data = []
+    #     start_random_state = random.getstate()
+    #     move_random_state = None
+    #     labels = []
+    #     starting_concentration_conditions = ["(1/len(self.genes))", "0.1", "random.random()"]
+    #     labels = ["conc = 1/N", "conc = 0", "conc = random", "t1", "t2", "t3", "r4", "r6", "r6", "123"]
+    #     gene_positions = [[(11, 10), (0, 2)], [(10, 10), (2, 1)], [(10, 11), (1, 3)], [(10, 11), (2, 2)]]
+    #     labels = []
+    #     skip = False
+    #     for i in range(2):
+    #         random.setstate(start_random_state)
+    #         # organism.beta = 1 + i * 0.05  # change this
+    #         # organism.delta = 1 - i * 0.1  # change this
+    #         # organism.TF_count = 25 - i * 5  # change this
+    #         # organism.cell_size = 10 + i * 5  # change this
+    #         labels.append(f"Extra TF = {i}")
+    #
+    #         # mock_mutate_init(organism, i, start_random_state)  # change this
+    #         # organism.starting_concentrations = starting_concentration_conditions[i]
+    #         # for gene in organism.genes:
+    #         #     gene.protein_concentration = "2"
+    #         # random.setstate(start_random_state)
+    #         organism.init_life()
+    #
+    #         ################## This is to add an immutable TF for a specific gene ##################
+    #         target_protein = 0
+    #         for my_index in range(i):
+    #             tf = TF()
+    #             tf.marker = organism.genes[target_protein].protein
+    #             # tf.pos = pos
+    #             tf.pos = (0, 0)
+    #             tf.gene_id = organism.genes[target_protein].id
+    #             tf.IMMUTABLE = True
+    #             organism.genes[target_protein].gene_tf_count += 1
+    #             organism.transcription_factors.append(tf)
+    #         ########################################################################################
+    #
+    #
+    #         # organism.transcription_factors
+    #         # print(organism.ge)
+    #         # if i != 0:
+    #         #     print(len(organism.genes[0].enhancer), organism.genes[0].epos)
+    #         #     organism.genes[0].epos = (6, 6)
+    #
+    #         if len(organism.genes) > 8:
+    #             print("longer than 8.")
+    #             skip = True
+    #             break
+    #         # for g_i, gene in enumerate(organism.genes):
+    #         #     print(gene.ipos, gene.epos)
+    #             # organism.genes[g_i].ipos, organism.genes[g_i].epos = gene_positions[g_i][0], gene_positions[g_i][1]
+    #
+    #
+    #         # if i == 1:
+    #         #     print(organism.genes[0].inhibitor)
+    #         #     for gene in organism.genes:
+    #         #         print(gene.protein)
+    #         #     print(organism.genes[0].epos)
+    #         #     organism.genes[0].epos = (1, 2)
+    #
+    #         #     organism.transcription_factors[0].pos = (3, 5)
+    #         #     organism.transcription_factors[1].pos = (3, 5)
+    #         #     organism.transcription_factors[2].pos = (3, 5)
+    #         #     organism.transcription_factors[3].pos = (3, 5)
+    #         #     for i in range(len(organism.transcription_factors)):
+    #         #         organism.transcription_factors[i].pos = (8, 5)
+    #         # if i <= 2:
+    #           # change this
+    #         # elif i == 2:
+    #         #     continue
+    #         # if move_random_state is None:
+    #         #     move_random_state = random.getstate()
+    #         # else:
+    #         #     random.setstate(move_random_state)
+    #         # random.setstate(start_random_state)
+    #         plot_array = []
+    #         # if i == 1:
+    #         #     for tf_i, tf in enumerate(organism.transcription_factors):
+    #         #         if tf_i < 5:
+    #         #             # print(organism.transcription_factors[tf_i].gene_id)
+    #         #             organism.transcription_factors[tf_i].gene_id = 0
+    #         #             organism.transcription_factors[tf_i].protein = organism.genes[0].protein
+    #         #             # print(organism.transcription_factors[tf_i].gene_id)
+    #         #
+    #         #         elif tf_i < 80:
+    #         #             organism.transcription_factors[tf_i].gene_id = 1
+    #         #             organism.transcription_factors[tf_i].protein = organism.genes[1].protein
+    #         #         elif tf_i < 85:
+    #         #             organism.transcription_factors[tf_i].gene_id = 2
+    #         #             organism.transcription_factors[tf_i].protein = organism.genes[2].protein
+    #         #         else:
+    #         #             organism.transcription_factors[tf_i].gene_id = 5
+    #         #             organism.transcription_factors[tf_i].protein = organism.genes[3].protein
+    #         # g = [0, 0, 0, 0, 0, 0, 0, 0]
+    #         # for tf in organism.transcription_factors:
+    #         #     g[tf.gene_id] += 1
+    #         # print(g)
+    #         # #################################################
+    #         # Changing TF counts for each rather than equal starting values
+    #         # #################################################
+    #         # distribution = [0.17, 0.03, 0.2, 0.6]
+    #         # if i == 1:
+    #         #     for id, gene in enumerate(organism.genes):
+    #         #         organism.genes[id].protein_concentration = 0
+    #         # if i == 2:
+    #         #     for id, gene in enumerate(organism.genes):
+    #         #         organism.genes[id].protein_concentration = distribution[id]/100
+    #         #     organism.transcription_factors = []
+    #         #     index = 0
+    #         #     counter = 0
+    #         #     while True:
+    #         #         # Random Pos
+    #         #         # pos = (random.randint(0, self.cellsize), random.randint(0, self.cellsize))
+    #         #         if counter <= distribution[index]:
+    #         #             tf = TF()
+    #         #             tf.marker = organism.genes[index].protein
+    #         #             tf.pos = (0, 0)
+    #         #             tf.gene_id = organism.genes[index].id
+    #         #             organism.transcription_factors.append(tf)
+    #         #             counter += 1
+    #         #             # print("gene", index, "protein", counter)
+    #         #         elif counter > distribution[index]:
+    #         #             index += 1
+    #         #             counter = 0
+    #         #         if index == 4:
+    #         #             break
+    #         # #################################################
+    #         # END TF Count Change
+    #         # #################################################
+    #
+    #         conc_array, rate_array = organism.live(int(config["cycles"]))
+    #         # conc_array, rate_array = organism.live(500)
+    #         # plot_save_individual(conc_array, "plot_conc_" + str(index))
+    #         if i == -1:
+    #             plot_individual(conc_array)
+    #         save_path = f"Supplementary_materials/States/organism_{index}_{i}.png"
+    #         plot_save_individual(conc_array, save_path)
+    #         # plot_array += conc_array
+    #
+    #         random_values = [[(0, 4), (1, 5)], [(5, 5), (7, 2)], [(1, 3), (2, 1)], [(10, 9), (3, 5)]]
+    #         random_values = [[(3, 1), (2, 2)], [(4, 9), (2, 6)], [(2, 7), (1, 6)], [(2, 1), (7, 9)]]
+    #         # print(organism.genes[0].epos)
+    #         # organism.genes[0].epos = (0, 0)
+    #         # for gene_id in range(len(organism.genes)):
+    #         #     organism.genes[gene_id].protein_concentration = random.random()
+    #         #     organism.genes[gene_id].epos = random_values[gene_id][0]
+    #         #     organism.genes[gene_id].ipos = random_values[gene_id][1]
+    #         #     pass
+    #         # for tf_i, tf in enumerate(organism.transcription_factors):
+    #         #     organism.transcription_factors[tf_i].binding_strength = 0
+    #         #     organism.transcription_factors[tf_i].pos = (0, 0)
+    #         #     organism.transcription_factors[tf_i].max_enh = -1
+    #         #     organism.transcription_factors[tf_i].max_inh = -1
+    #         #     organism.transcription_factors[tf_i].bound_gene = -1
+    #         #     if tf_i < 5:
+    #         #         organism.transcription_factors[tf_i].gene_id = 0
+    #         #         organism.transcription_factors[tf_i].protein = organism.genes[0].protein
+    #         #     elif tf_i < 60:
+    #         #         organism.transcription_factors[tf_i].gene_id = 1
+    #         #         organism.transcription_factors[tf_i].protein = organism.genes[1].protein
+    #         #     elif tf_i < 95:
+    #         #         organism.transcription_factors[tf_i].gene_id = 2
+    #         #         organism.transcription_factors[tf_i].protein = organism.genes[2].protein
+    #         #     else:
+    #         #         organism.transcription_factors[tf_i].gene_id = 3
+    #         #         organism.transcription_factors[tf_i].protein = organism.genes[3].protein
+    #
+    #         plot_array += conc_array
+    #
+    #         conc_array = transform_to_plot_data(plot_array)
+    #         # plot_individual(plot_array)
+    #         # exit()
+    #         comparison_data.append(conc_array[protein_id])
+    #         # labels.append("conc = " + starting_concentration_conditions[i])  # change this
+    #         # labels.append("m = " + str(i))  # change this
+    #     # exit()
+    #
+    #     if skip:
+    #         continue
+    #
+    #
+    #     filename = f"Supplementary_materials/States/organism_{index}_compare"
+    #     plot_compare(comparison_data, file_name=filename + str(index), labels=labels, show=False, loc="upper right")  # change this
+    #     print(f"Organism {index} done")
+    #     # random.setstate(random_state)
+    #     # organism.beta = 1
+    #     # organism.delta = 1
+    #     # organism.init_life()
+    #     # conc_array[index + 1], rate_array = organism.live(int(config["cycles"]))
+    #     # plot_individual(conc_array[index + 1])
+    #     # correl = get_correlation(conc_array[index], conc_array[index + 1])
+    #     # print("Correlation between two settings: ", correl)
 
     # conc_array = [[], []]
     # for index, organism in enumerate(Pop.organisms):
